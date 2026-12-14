@@ -257,14 +257,9 @@ public final class SafetyCenterConfigParser {
                 default:
                     break loop;
             }
-
-            SafetySource safetySource = parseSafetySource(
-                            parser, resources, type, parser.getName(), packageNameOverride);
-            if ("AndroidAppFunctionAccess".equals(safetySource.getId())
-                    && !android.permission.flags.Flags.appFunctionAccessUiEnabled()) {
-                continue;
-            }
-            builder.addSafetySource(safetySource);
+            builder.addSafetySource(
+                    parseSafetySource(
+                            parser, resources, type, parser.getName(), packageNameOverride));
         }
         validateElementEnd(parser, name);
         parser.nextTag();
